@@ -1,0 +1,60 @@
+@using Microsoft.AspNetCore.Http
+@using ASC.Utilities
+@model ASC.Web.Models.NavigationMenu
+@inject IHttpContextAccessor UserHttpContext
+
+@{
+    var currentUser = UserHttpContext.HttpContext.User.GetCurrentUserDetails();
+}
+
+@foreach (var menuItem in Model.MenuItems)
+{
+    if (currentUser.Roles.Intersect(menuItem.UserRoles).Any())
+    {
+        if (menuItem.IsNested)
+        {
+            <li>
+                <ul class="collapsible collapsible-accordion">
+                    <li>
+                        <a class="collapsible-header left-nav-link"
+                           href="#!"
+                           id="@string.Format("ancr{0}", menuItem.DisplayName.Replace(" ", ""))">
+                            <i class="material-icons left-nav-icon">@menuItem.MaterialIcon</i>
+                            <span class="left-nav-text">@menuItem.DisplayName</span>
+                        </a>
+
+                        <div class="collapsible-body">
+                            <ul>
+                                @foreach (var subMenuItem in menuItem.NestedItems.OrderBy(p => p.Sequence).ToList())
+                                {
+                                    if (currentUser.Roles.Intersect(subMenuItem.UserRoles).Any())
+                                    {
+                                        <li>
+                                            <a class="left-nav-link left-nav-sub-link"
+                                               href="@subMenuItem.Link"
+                                               id="@string.Format("ancr{0}", subMenuItem.DisplayName.Replace(" ", ""))">
+                                                <i class="material-icons left-nav-icon">@subMenuItem.MaterialIcon</i>
+                                                <span class="left-nav-text">@subMenuItem.DisplayName</span>
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </li>
+        }
+        else
+        {
+            <li>
+                <a class="left-nav-link"
+                   href="@menuItem.Link"
+                   id="@string.Format("ancr{0}", menuItem.DisplayName.Replace(" ", ""))">
+                    <i class="material-icons left-nav-icon">@menuItem.MaterialIcon</i>
+                    <span class="left-nav-text">@menuItem.DisplayName</span>
+                </a>
+            </li>
+        }
+    }
+}

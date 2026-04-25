@@ -1,0 +1,153 @@
+﻿@model ASC.Web.Areas.Accounts.Models.CustomerViewModel
+
+@{
+    ViewData["Title"] = "Customers";
+    Layout = "~/Views/Shared/_SecureLayout.cshtml";
+}
+
+<div class="account-management-page">
+
+    <!-- Danh sách Customer -->
+    <div class="card">
+        <div class="card-title-area">
+            <span>Customers</span>
+        </div>
+
+        <div class="card-content">
+            <table id="customersTable" class="striped highlight responsive-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>Is Active</th>
+                        <th>Edit User</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Customers != null && Model.Customers.Count > 0)
+                    {
+                        foreach (var item in Model.Customers)
+                        {
+                            var isActive = item.LockoutEnd == null || item.LockoutEnd <= DateTimeOffset.Now;
+
+                            <tr>
+                                <td>@item.Email</td>
+                                <td>@item.UserName</td>
+
+                                <td>
+                                    @if (isActive)
+                                    {
+                                        <i class="material-icons green-text">check</i>
+                                    }
+                                    else
+                                    {
+                                        <i class="material-icons red-text">close</i>
+                                    }
+                                </td>
+
+                                <td>
+                                    <button type="button"
+                                            class="btn-floating btn-small waves-effect waves-light teal btn-edit"
+                                            data-email="@item.Email"
+                                            data-username="@item.UserName"
+                                            data-active="@isActive">
+                                        <i class="material-icons">edit</i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Form cập nhật Customer -->
+    <div class="card">
+        <div class="card-title-area">
+            <span>Customer Details</span>
+        </div>
+
+        <div class="card-content">
+            <form asp-area="Accounts" asp-controller="Account" asp-action="Customers" method="post">
+
+                <div class="row">
+
+                    <div class="input-field col s12 m4">
+                        <input asp-for="Registration.Email" id="Email" type="email" readonly />
+                        <label asp-for="Registration.Email">Email</label>
+                        <span asp-validation-for="Registration.Email" class="red-text"></span>
+                    </div>
+
+                    <div class="input-field col s12 m4">
+                        <input asp-for="Registration.UserName" id="UserName" type="text" />
+                        <label asp-for="Registration.UserName">UserName</label>
+                        <span asp-validation-for="Registration.UserName" class="red-text"></span>
+                    </div>
+
+                    <div class="input-field col s12 m4">
+                        <div class="switch">
+                            <label>
+                                Is Active
+                                <input asp-for="Registration.IsActive" id="IsActive" type="checkbox" />
+                                <span class="lever"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="input-field col s12 right-align">
+                        <button type="submit" class="btn waves-effect waves-light teal" id="btnSave">
+                            UPDATE
+                            <i class="material-icons right">send</i>
+                        </button>
+
+                        <button type="button" class="btn waves-effect waves-light red lighten-1" id="btnReset">
+                            RESET
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+
+            // Khởi tạo DataTable
+            $('#customersTable').DataTable();
+
+            // Khi bấm nút Edit User
+            $('.btn-edit').click(function () {
+                var email = $(this).data('email');
+                var username = $(this).data('username');
+                var active = $(this).data('active');
+
+                $('#Email').val(email);
+                $('#UserName').val(username);
+
+                $('#IsActive').prop('checked', active === true || active === 'True' || active === 'true');
+
+                M.updateTextFields();
+            });
+
+            // Reset form
+            $('#btnReset').click(function () {
+                $('#Email').val('');
+                $('#UserName').val('');
+                $('#IsActive').prop('checked', false);
+
+                M.updateTextFields();
+            });
+        });
+    </script>
+}

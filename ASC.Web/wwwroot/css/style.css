@@ -1,0 +1,488 @@
+﻿/* Custom Stylesheet */
+/**
+ * Use this file to override Materialize files so you can update
+ * the core Materialize files in the future.
+ */
+
+/* =========================
+   BASE STYLE
+========================= */
+
+nav ul a,
+nav .brand-logo {
+    color: #444;
+}
+
+p {
+    line-height: 2rem;
+}
+
+.sidenav-trigger {
+    color: #26a69a;
+}
+
+@font-face {
+    font-family: 'MyFont';
+    src: url('/fonts/Roboto-Regular.ttf') format('truetype');
+}
+
+body {
+    font-family: 'MyFont', sans-serif;
+}
+
+.margin-bottom-0px {
+    margin-bottom: 0 !important;
+}
+
+.padding-0px {
+    padding: 0 !important;
+}
+
+/* =========================
+   LANDING PAGE
+========================= */
+
+.parallax-container {
+    min-height: 380px;
+    line-height: 0;
+    height: auto;
+    color: rgba(255, 255, 255, .9);
+}
+
+    .parallax-container .section {
+        width: 100%;
+    }
+
+@media only screen and (max-width: 992px) {
+    .parallax-container .section {
+        position: absolute;
+        top: 40%;
+    }
+
+    #index-banner .section {
+        top: 10%;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    #index-banner .section {
+        top: 0;
+    }
+}
+
+.icon-block {
+    padding: 0 15px;
+}
+
+    .icon-block .material-icons {
+        font-size: inherit;
+    }
+
+footer.page-footer {
+    margin: 0;
+}
+
+/* Make logo fit in the header */
+.nav-wrapper .brand-logo img {
+    height: 59px;
+}
+
+@media only screen and (max-width: 600px) {
+    .nav-wrapper .brand-logo img {
+        height: 56px;
+    }
+}
+
+/* =========================
+   SECURE LAYOUT
+========================= */
+
+.sidenav.sidenav-fixed {
+    width: 300px !important;
+}
+
+header.secureLayout,
+main.secureLayout,
+footer.secureLayout {
+    padding-left: 300px !important;
+}
+
+@media only screen and (max-width: 992px) {
+    header.secureLayout,
+    main.secureLayout,
+    footer.secureLayout {
+        padding-left: 0 !important;
+    }
+}
+
+/* =========================
+   SIDEBAR USER INFO
+========================= */
+
+.sidenav.sidenav-fixed .user-view {
+    min-height: 190px !important;
+    padding: 32px 32px 16px 32px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+    .sidenav.sidenav-fixed .user-view .background {
+        position: absolute !important;
+        top: 0 !important;
+        right: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        z-index: -1 !important;
+    }
+
+    .sidenav.sidenav-fixed .user-view .circle {
+        width: 72px !important;
+        height: 72px !important;
+        object-fit: cover !important;
+        display: block !important;
+        margin-bottom: 12px !important;
+    }
+
+    .sidenav.sidenav-fixed .user-view .name,
+    .sidenav.sidenav-fixed .user-view .email {
+        display: block !important;
+        line-height: 22px !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .sidenav.sidenav-fixed .user-view .email {
+        word-break: break-word !important;
+    }
+
+/* =========================
+   LEFT NAVIGATION
+========================= */
+
+.sidenav.sidenav-fixed li {
+    line-height: normal !important;
+}
+
+/* Menu cha */
+.sidenav.sidenav-fixed a.left-nav-link,
+.sidenav.sidenav-fixed .collapsible-header.left-nav-link {
+    display: grid !important;
+    grid-template-columns: 40px 1fr !important;
+    align-items: center !important;
+    column-gap: 18px !important;
+    height: 56px !important;
+    line-height: normal !important;
+    padding: 0 28px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    color: #424242 !important;
+}
+
+    /* Hover menu */
+    .sidenav.sidenav-fixed a.left-nav-link:hover,
+    .sidenav.sidenav-fixed .collapsible-header.left-nav-link:hover {
+        background-color: rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Icon menu cha */
+    .sidenav.sidenav-fixed a.left-nav-link i.left-nav-icon,
+    .sidenav.sidenav-fixed .collapsible-header.left-nav-link i.left-nav-icon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 56px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: normal !important;
+        font-size: 28px !important;
+        color: #757575 !important;
+    }
+
+    /* Chữ menu cha */
+    .sidenav.sidenav-fixed a.left-nav-link span.left-nav-text,
+    .sidenav.sidenav-fixed .collapsible-header.left-nav-link span.left-nav-text {
+        display: flex !important;
+        align-items: center !important;
+        height: 56px !important;
+        line-height: normal !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 15px !important;
+        color: #424242 !important;
+        white-space: nowrap !important;
+    }
+
+/* =========================
+   NESTED LEFT NAVIGATION
+========================= */
+
+.sidenav.sidenav-fixed .collapsible,
+.sidenav.sidenav-fixed .collapsible-accordion {
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.sidenav.sidenav-fixed .collapsible-header {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.sidenav.sidenav-fixed .collapsible-body {
+    border: 0 !important;
+    background-color: #fafafa !important;
+}
+
+    /* Menu con: Customers, Service Engineers */
+    .sidenav.sidenav-fixed .collapsible-body a.left-nav-sub-link {
+        display: grid !important;
+        grid-template-columns: 32px 1fr !important;
+        align-items: center !important;
+        column-gap: 14px !important;
+        height: 52px !important;
+        line-height: normal !important;
+        padding-left: 78px !important;
+        padding-right: 20px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        background-color: #fafafa !important;
+        color: #424242 !important;
+    }
+
+        /* Icon menu con */
+        .sidenav.sidenav-fixed .collapsible-body a.left-nav-sub-link i.left-nav-icon {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 32px !important;
+            min-width: 32px !important;
+            height: 52px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: normal !important;
+            font-size: 24px !important;
+            color: #757575 !important;
+        }
+
+        /* Chữ menu con */
+        .sidenav.sidenav-fixed .collapsible-body a.left-nav-sub-link span.left-nav-text {
+            display: flex !important;
+            align-items: center !important;
+            height: 52px !important;
+            line-height: normal !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 14px !important;
+            color: #424242 !important;
+            white-space: nowrap !important;
+        }
+
+        .sidenav.sidenav-fixed .collapsible-body a.left-nav-sub-link:hover {
+            background-color: #eeeeee !important;
+        }
+
+/* =========================
+   ACTIVE MENU
+========================= */
+
+.sidenav.sidenav-fixed li.active,
+.sidenav.sidenav-fixed a.left-nav-link.active {
+    background-color: #f5f5f5 !important;
+}
+
+/* =========================
+   FORM VALIDATION
+========================= */
+
+.input-field .input-validation-error {
+    border-bottom: 1px solid #FF4081 !important;
+    box-shadow: 0 1px 0 0 #FF4081 !important;
+}
+
+.input-field .valid {
+    border-bottom: 1px solid #00E676 !important;
+    box-shadow: 0 1px 0 0 #00E676 !important;
+}
+
+.validation-summary-errors {
+    color: #FF4081 !important;
+}
+
+/* =========================
+   ACCOUNT MANAGEMENT PAGE
+========================= */
+
+.account-management-page {
+    padding: 20px;
+}
+
+    .account-management-page h4 {
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .account-management-page table {
+        width: 100%;
+    }
+
+        .account-management-page table th,
+        .account-management-page table td {
+            vertical-align: middle;
+        }
+
+    .account-management-page .card {
+        padding: 20px;
+    }
+
+    .account-management-page .btn {
+        margin-right: 8px;
+    }
+
+    .account-management-page .status-active {
+        color: #2e7d32;
+        font-weight: 600;
+    }
+
+    .account-management-page .status-deactive {
+        color: #c62828;
+        font-weight: 600;
+    }
+
+/* DataTables */
+.dataTables_wrapper {
+    margin-top: 15px;
+}
+
+    .dataTables_wrapper .dataTables_filter input {
+        height: auto;
+        margin-left: 8px;
+    }
+
+    .dataTables_wrapper .dataTables_length select {
+        display: inline-block;
+        height: auto;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 4px 10px;
+        margin-left: 3px;
+    }
+
+/* =========================
+   SERVICE ENGINEER PAGE - LAB 5
+========================= */
+
+.card-title-area {
+    background-color: #78909c;
+    color: #ffffff;
+    padding: 14px 16px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.account-management-page .card {
+    margin-bottom: 24px;
+    padding: 0 !important;
+}
+
+.account-management-page .card-content {
+    padding: 20px;
+}
+
+.account-management-page table th,
+.account-management-page table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+    .account-management-page table th:first-child,
+    .account-management-page table td:first-child,
+    .account-management-page table th:nth-child(2),
+    .account-management-page table td:nth-child(2) {
+        text-align: left;
+    }
+
+.account-management-page .switch {
+    margin-top: 24px;
+}
+
+.account-management-page .right-align .btn {
+    margin-left: 6px;
+    margin-right: 0;
+}
+
+.account-management-page .btn-floating.btn-small {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+}
+
+    .account-management-page .btn-floating.btn-small i {
+        line-height: 32px;
+        font-size: 18px;
+    }
+
+.profile-page {
+    margin-left: 20px;
+}
+
+/* =========================
+   COMMON SPACING HELPERS
+   Fix Master Keys / Master Values layout
+========================= */
+
+.padding-top-20px {
+    padding-top: 20px !important;
+}
+
+.padding-left-20px {
+    padding-left: 20px !important;
+}
+
+.padding-right-20px {
+    padding-right: 20px !important;
+}
+
+.padding-left-10px {
+    padding-left: 10px !important;
+}
+
+.padding-right-10px {
+    padding-right: 10px !important;
+}
+
+.padding-bottom-15px {
+    padding-bottom: 15px !important;
+}
+
+.margin-bottom-0 {
+    margin-bottom: 0 !important;
+}
+
+/* Fix row của Materialize bị kéo âm làm mất chữ bên trái */
+main.secureLayout > .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+    main.secureLayout > .row > .col.s12 {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        box-sizing: border-box !important;
+    }
+
+/* Fix riêng vùng nội dung Master Data */
+#tblMasterKeys,
+#tblMasterValues {
+    width: 100% !important;
+}
+
+#tblMasterKeys_wrapper,
+#tblMasterValues_wrapper {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    box-sizing: border-box !important;
+}

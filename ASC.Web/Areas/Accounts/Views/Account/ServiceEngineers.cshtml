@@ -1,0 +1,194 @@
+﻿@model ASC.Web.Areas.Accounts.Models.ServiceEngineerViewModel
+
+@{
+    ViewData["Title"] = "Service Engineers";
+    Layout = "~/Views/Shared/_SecureLayout.cshtml";
+}
+
+<div class="account-management-page">
+
+    <!-- Danh sách Service Engineer -->
+    <div class="card">
+        <div class="card-title-area">
+            <span>Users</span>
+        </div>
+
+        <div class="card-content">
+            <table id="serviceEngineersTable" class="striped highlight responsive-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Name</th>
+                        <th>Is Active</th>
+                        <th>Edit User</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.ServiceEngineers != null && Model.ServiceEngineers.Count > 0)
+                    {
+                        foreach (var item in Model.ServiceEngineers)
+                        {
+                            var isActive = item.LockoutEnd == null || item.LockoutEnd <= DateTimeOffset.Now;
+
+                            <tr>
+                                <td>@item.Email</td>
+                                <td>@item.UserName</td>
+
+                                <td>
+                                    @if (isActive)
+                                    {
+                                        <i class="material-icons green-text">check</i>
+                                    }
+                                    else
+                                    {
+                                        <i class="material-icons red-text">close</i>
+                                    }
+                                </td>
+
+                                <td>
+                                    <button type="button"
+                                            class="btn-floating btn-small waves-effect waves-light teal btn-edit"
+                                            data-email="@item.Email"
+                                            data-username="@item.UserName"
+                                            data-active="@isActive">
+                                        <i class="material-icons">edit</i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Form thêm mới / cập nhật Service Engineer -->
+    <div class="card">
+        <div class="card-title-area">
+            <span>Service Engineer Details</span>
+        </div>
+
+        <div class="card-content">
+            <form asp-area="Accounts" asp-controller="Account" asp-action="ServiceEngineers" method="post">
+
+                <input type="hidden" asp-for="Registration.IsEdit" id="IsEdit" />
+
+                <div class="row">
+
+                    <div class="input-field col s12 m4">
+                        <input asp-for="Registration.Email" id="Email" type="email" />
+                        <label asp-for="Registration.Email">Email</label>
+                        <span asp-validation-for="Registration.Email" class="red-text"></span>
+                    </div>
+
+                    <div class="input-field col s12 m4">
+                        <input asp-for="Registration.UserName" id="UserName" type="text" />
+                        <label asp-for="Registration.UserName">UserName</label>
+                        <span asp-validation-for="Registration.UserName" class="red-text"></span>
+                    </div>
+
+                    <div class="input-field col s12 m4 password-group">
+                        <input asp-for="Registration.Password" id="Password" type="password" />
+                        <label asp-for="Registration.Password">Password</label>
+                        <span asp-validation-for="Registration.Password" class="red-text"></span>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="input-field col s12 m4 password-group">
+                        <input asp-for="Registration.ConfirmPassword" id="ConfirmPassword" type="password" />
+                        <label asp-for="Registration.ConfirmPassword">Confirm password</label>
+                        <span asp-validation-for="Registration.ConfirmPassword" class="red-text"></span>
+                    </div>
+
+                    <div class="input-field col s12 m4">
+                        <div class="switch">
+                            <label>
+                                Is Active
+                                <input asp-for="Registration.IsActive" id="IsActive" type="checkbox" />
+                                <span class="lever"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-field col s12 m4 right-align">
+                        <button type="submit" class="btn waves-effect waves-light teal" id="btnSave">
+                            CREATE
+                            <i class="material-icons right">send</i>
+                        </button>
+
+                        <button type="button" class="btn waves-effect waves-light red lighten-1" id="btnReset">
+                            RESET
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+
+            // Khởi tạo DataTable
+            $('#serviceEngineersTable').DataTable();
+
+            // Khi bấm nút Edit User
+            $('.btn-edit').click(function () {
+                var email = $(this).data('email');
+                var username = $(this).data('username');
+                var active = $(this).data('active');
+
+                $('#Email').val(email);
+                $('#UserName').val(username);
+
+                $('#Email').prop('readonly', true);
+
+                $('#IsEdit').val('true');
+                $('#IsActive').prop('checked', active === true || active === 'True' || active === 'true');
+
+                // Khi cập nhật thì không cần nhập lại password
+                $('.password-group').hide();
+
+                // Gán tạm để tránh lỗi validate required khi submit
+                $('#Password').val('123456');
+                $('#ConfirmPassword').val('123456');
+
+                $('#btnSave').html('UPDATE <i class="material-icons right">send</i>');
+
+                M.updateTextFields();
+            });
+
+            // Reset form về trạng thái thêm mới
+            $('#btnReset').click(function () {
+                $('#Email').val('');
+                $('#UserName').val('');
+                $('#Password').val('');
+                $('#ConfirmPassword').val('');
+
+                $('#Email').prop('readonly', false);
+
+                $('#IsEdit').val('false');
+                $('#IsActive').prop('checked', true);
+
+                $('.password-group').show();
+
+                $('#btnSave').html('CREATE <i class="material-icons right">send</i>');
+
+                M.updateTextFields();
+            });
+
+            // Mặc định khi mở trang là thêm mới
+            $('#btnReset').click();
+        });
+    </script>
+}
